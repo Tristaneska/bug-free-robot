@@ -5,9 +5,9 @@ $dest = Join-Path $env:TEMP ('Luma Test & Test ' + [guid]::NewGuid().ToString())
 Expand-Archive -LiteralPath 'dist\Luma-PC-Doctor.zip' -DestinationPath $dest
 $cmd = Join-Path $dest 'Luma-PC-Doctor.cmd'
 $body = [IO.File]::ReadAllText($cmd)
-$parts = @($body -split "\r?\n" | Where-Object { $_ -match '^"[^"]*"(\s+\^)?$' } | ForEach-Object { ($_ -split '"')[1] })
-if ($parts.Count -lt 10) { throw 'No command found' }
-$null = [scriptblock]::Create(($parts -join ' '))
+$code = [regex]::Match($body, ' -Command "([^"]+)"').Groups[1].Value
+if (!$code) { throw 'No command found' }
+$null = [scriptblock]::Create($code)
 $result = @(& $cmd)
 if ($LASTEXITCODE -ne 0) { throw 'Check failed' }
 $path = $result[-1]

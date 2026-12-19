@@ -1,4 +1,4 @@
-# Windows PowerShell 5.1. The packager puts each code line in a quoted -Command argument.
+# Windows PowerShell 5.1. The packager joins the statements in a single quoted -Command argument.
 # Keep the command ASCII, without double quotes, percent signs or trailing backslashes.
 $ErrorActionPreference = 'Stop';
 $ProgressPreference = 'SilentlyContinue';
@@ -56,7 +56,7 @@ foreach ($place in @('Startup','CommonStartup')) {
 # Stay on the local drive. Never descend into subdirectories or follow reparse points.
 try {
     $root = [IO.DirectoryInfo]::new([IO.Path]::GetTempPath());
-    if ($root.FullName -notlike ($env:SystemDrive + '\*') -or ($root.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'TEMP' };
+    if ($root.FullName -notmatch '^[A-Za-z]:\\' -or [IO.DriveInfo]::new($root.Root.FullName).DriveType -ne [IO.DriveType]::Fixed -or ($root.Attributes -band [IO.FileAttributes]::ReparsePoint)) { throw 'TEMP' };
     $limit = (Get-Date).AddDays(-7);
     $clock = [Diagnostics.Stopwatch]::StartNew();
     $t = @{files=0; bytes=[long]0; partial=$false};

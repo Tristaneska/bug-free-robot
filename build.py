@@ -32,14 +32,15 @@ def build():
     html = (ROOT / 'src/report.html').read_text(encoding='utf-8')
     assert html.startswith('<!doctype html>') and html.count('<!doctype html>') == 1
     assert html.count('LUMA_DATA_HERE') == 1
-    parts = [r'"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command']
+    launcher = r'"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoLogo -NoProfile -NonInteractive -Command'
+    parts = []
     for line in code:
         if not line.strip() or line.lstrip().startswith('#'):
             continue
         if '"' in line or '%' in line or line.endswith('\\'):
             raise ValueError(f'Unquotable shell argument: {line}')
-        parts.append('"' + line + '"')
-    command = ' ^\n'.join(parts)
+        parts.append(line.strip())
+    command = launcher + ' "' + ' '.join(parts) + '"'
     if len(command) > 7600:
         raise ValueError('Command too long for cmd.exe')
     body = (BANNER + command + END + html).replace('\n', '\r\n').encode('utf-8')

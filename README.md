@@ -17,7 +17,7 @@ Das ZIP mit dem Quellcode von GitHub enthält die Quelldateien. Um daraus das st
 | Speicherplatz | Freier Platz auf dem Windows-Laufwerk. Hinweise bei weniger als 15 GB oder höchstens 10 % freiem Platz. Unter 5 GB gilt als kritisch. |
 | Laufwerke | Allgemeine Zustandsmeldung von [MSFT_PhysicalDisk](https://learn.microsoft.com/windows-hardware/drivers/storage/msft-physicaldisk) für physische Laufwerke. Eine fehlende Meldung bleibt offen. Der Check führt keinen ausführlichen Hardwaretest durch. |
 | Autostart | Namen aus den Run-Schlüsseln des Benutzers und des Systems sowie aus zwei Autostartordnern. Enthält eventuell deaktivierte Einträge. Dienste und geplante Aufgaben sind nicht erfasst. Ab acht Einträgen gibt es einen Hinweis. |
-| Temporäre Dateien | Anzahl und Größe von Dateien mit letzter Änderung vor über sieben Tagen, direkt im persönlichen Temp-Ordner auf dem Systemlaufwerk. Keine Unterordner, keine Dateiinhalte, keine verlinkten Dateien. Abbruch nach 10.000 Einträgen oder etwa vier Sekunden mit Kennzeichnung. |
+| Temporäre Dateien | Anzahl und Größe von Dateien mit letzter Änderung vor über sieben Tagen, direkt im persönlichen Temp-Ordner auf einem lokalen Festlaufwerk. Keine Unterordner, keine Dateiinhalte, keine verlinkten Dateien. Abbruch nach 10.000 Einträgen oder etwa vier Sekunden mit Kennzeichnung. |
 
 Die Schwellen sind Orientierungshilfen. Ein kurzer hoher Wert belegt keinen dauerhaften Engpass. Bei Problemen lohnt eine zweite Messung während der langsamen Tätigkeit.
 
