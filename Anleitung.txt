@@ -1,0 +1,22 @@
+Luma PC-Doctor 1.0  |  Windows 11
+
+1. Klicke mit der rechten Maustaste auf die ZIP-Datei und wähle „Alle extrahieren“.
+2. Öffne den entpackten Ordner. Klicke doppelt auf „Luma-PC-Doctor.cmd“.
+   Windows blendet die Endung „.cmd“ manchmal aus.
+3. Warte, bis der Bericht im Browser erscheint. Du brauchst keine Installation
+   und keine Administratorrechte. Für eine neue Messung starte die Datei erneut.
+
+Wenn Windows den Start blockiert, lass den Schutz eingeschaltet.
+Falls sich nur der Browser nicht öffnet, drücke Windows + R und gib
+%LOCALAPPDATA%\Luma-PC-Doctor ein. Öffne dort den neuesten HTML-Bericht.
+
+Was bleibt auf dem PC?
+Jeder Durchlauf speichert hier einen neuen Bericht. Er enthält Messwerte,
+den Prozessortyp und Namen von Programmen und Autostarteinträgen. Der Check
+überträgt nichts, ändert keine Einstellungen und löscht keine Dateien.
+Du kannst die Berichte später selbst löschen.
+
+Mit „Kurzbericht speichern“ erhältst du eine Textdatei ohne Programmnamen.
+Lies sie vor dem Teilen durch. Der Check ist eine Momentaufnahme. Er ersetzt
+keinen ausführlichen Hardwaretest. „Unbekannt“ bedeutet, dass Windows keinen
+auswertbaren Messwert geliefert hat.

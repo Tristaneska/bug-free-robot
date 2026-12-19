@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Luma PC-Doctor · Dein PC-Check</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122c41;--muted:#50687a;--line:#dce5eb;--sea:#006e64;--sky:#e5f6f2}
+body{margin:0;color:var(--ink);background:#f3f7fa;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+.wrap{width:min(1140px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap,.brand,.controls,.title,.chip,.row,button,.metric-top{display:flex;align-items:center}
+header .wrap,.metric-top,.row{justify-content:space-between}
+header .wrap{padding:18px 0;gap:12px;flex-wrap:wrap}
+.brand{font-size:21px;letter-spacing:-.7px;gap:10px;font-weight:700}
+.brand svg{height:36px;width:36px}
+.brand span{font-weight:500}
+.controls{flex-wrap:wrap;gap:18px}
+.chip{color:var(--sea);gap:7px;font-size:14px;font-weight:600}
+svg.icon{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{color:white;background:#0a645f;font:inherit;font-weight:600;font-size:15px;cursor:pointer;border:none;padding:11px 16px;gap:9px;border-radius:10px}
+button:hover{background:#064c48}
+:focus-visible{outline:3px solid #269ff2;outline-offset:3px}
+#demo{background:#ffe5a7;padding:9px;font-weight:700;text-align:center;color:#684117}
+.hero{background:radial-gradient(ellipse at 87% 60%,#164e5d 0,transparent 55%),#112d43;border-radius:22px;color:white;display:flex;align-items:center;justify-content:space-between;overflow:hidden;padding:32px 38px;position:relative;margin:26px 0 18px}
+.hero .copy{width:71%;position:relative;z-index:1}
+.hero svg{width:35%;height:100%;position:absolute;right:1.8%;top:0}
+.kicker{font-size:13px;font-weight:700;letter-spacing:1.6px;color:#84e3d1;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3vw,37px);letter-spacing:-1.1px;line-height:1.15;margin:12px 0}
+.hero p{font-size:17px;color:#e1edf4;max-width:595px;text-wrap:pretty}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 2px 3px #18394b04}
+.metric{padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.title{font-size:16px;font-weight:650;gap:8px;letter-spacing:-.3px}
+.title svg{color:#42627a}
+.value{font-size:32px;font-weight:700;letter-spacing:-1.1px;line-height:1.2}
+.value small{font-size:20px;font-weight:550;letter-spacing:-.5px}
+.bar{margin:13px 0 9px;background:#e9eff3;border-radius:6px;overflow:hidden;height:7px}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:6px}
+.note,footer,.row{color:var(--muted);font-size:14px}
+.good{--accent:#0ca991;--tag:var(--sky);--strong:#006658}
+.warn{--accent:#eea32f;--tag:#fff1d6;--strong:#865000}
+.bad{--accent:#d34f45;--tag:#ffebe7;--strong:#a2352d}
+.na{--accent:#91a5b4;--tag:#ecf0f3;--strong:#475b6d}
+.tag{color:var(--strong);background:var(--tag);border-radius:7px;display:inline-flex;font-size:13px;letter-spacing:.1px;font-weight:650;align-self:start;padding:4px 9px}
+.lower{display:grid;grid-template-columns:1.13fr 1fr;gap:16px;margin-top:18px;align-items:start}
+.panel{padding:23px 26px;min-width:0}
+h2{font-size:21px;letter-spacing:-.6px;margin-bottom:12px}
+h3{font-size:16px;margin-bottom:4px}
+.step{display:flex;gap:14px;padding:17px 0}
+.step+.step,details+details,.row+.row{border-top:1px solid #e6edf2}
+.step:last-child{padding-bottom:2px}
+.number{color:var(--strong);background:var(--tag);border-radius:10px;width:31px;height:31px;display:grid;place-items:center;flex:none;font-weight:700}
+.step p,details p{color:#465f72;font-size:15px}
+details{padding:0}
+summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;padding:17px 0;font-weight:600;font-size:15px}
+summary::-webkit-details-marker{display:none}
+summary .right{margin-left:auto;color:var(--muted);font-size:14px;text-align:right;font-weight:500}
+summary::after{border-right:2px solid #506e83;border-bottom:2px solid #506e83;content:"";width:7px;height:7px;transform:rotate(45deg);margin:0 2px 4px 5px;flex:none}
+details[open] summary::after{transform:rotate(225deg);margin:4px 2px 0 5px}
+details p{margin-bottom:13px}
+.row{gap:20px;padding:9px 0;overflow-wrap:anywhere}
+.row span:last-child{text-align:right;color:var(--ink);font-weight:600}
+.row:last-child{margin-bottom:10px}
+summary:hover{color:var(--sea)}
+footer{margin:22px 0 32px;text-align:center}
+#error{background:#fff0d9;padding:18px;margin:20px 0;border-radius:12px}
+[hidden]{display:none!important}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:26px}.metric{gap:9px}.lower{grid-template-columns:1fr 1fr}.panel{padding:20px}.hero .copy{width:69%}}
+@media(max-width:780px){.lower{grid-template-columns:100%}.chip{display:none}.hero svg{display:none}.hero .copy{width:auto}.hero p{font-size:16px}.controls{gap:8px}}
+@media(max-width:560px){.wrap{width:92%}.hero{padding:23px;margin-top:15px}.grid,.lower{gap:11px}.metric{padding:14px}.title{font-size:14px;gap:5px}.title svg.icon{width:17px}.value{font-size:25px}.value small{font-size:16px}.metric .note{font-size:13px}.brand{font-size:18px;gap:7px}.brand svg{width:29px;height:29px}button{padding:9px;font-size:14px}.save-long{display:none}.panel{padding:16px}.kicker{font-size:11px}.step{gap:10px}}
+@media(max-width:375px){.grid{grid-template-columns:1fr}}
+@media print{body{background:white}.wrap{width:100%}.controls,.hero svg{display:none}.hero{background:white;padding:10px 0;color:#122c41}.hero .copy{width:100%}.hero p,.kicker{color:#122c41}.metric,.panel,.step{break-inside:avoid}.lower{display:block}.panel{margin-top:12px}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<div id="demo" hidden>Vorschau mit Beispieldaten · Keine Messung deines PCs</div>
+<header><div class="wrap">
+<div class="brand">
+<svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#10354b"/><path d="M5 21h8l4-11 6 20 4-9h8" stroke="#77efce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+<div>Luma <span>PC-Doctor</span></div>
+</div>
+<div class="controls">
+<span class="chip"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 3v6q0 5-8 9-8-4-8-9V6zM9 12l2 2 4-4"/></svg>Nur auf diesem PC</span>
+<button id="save" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>Kurzbericht<span class="save-long"> speichern</span></span></button>
+</div></div></header>
+<main class="wrap">
+<div id="error" role="alert">Dieser Bericht enthält keine lesbaren Messwerte. Starte Luma-PC-Doctor.cmd erneut und öffne den neuen Bericht in einem aktuellen Browser.</div>
+<div id="report" hidden>
+<section class="hero">
+<div class="copy"><div class="kicker" id="stamp"></div><h1 id="headline"></h1><p id="lead"></p></div>
+<svg viewBox="0 0 370 204" aria-hidden="true">
+<defs>
+<pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#8de5dc" opacity=".23"/></pattern>
+<linearGradient id="glass" x2="1" y2="1"><stop stop-color="#215b70"/><stop offset="1" stop-color="#112f46"/></linearGradient>
+<linearGradient id="edge"><stop stop-color="#7eb8c9"/><stop offset=".5" stop-color="#dbf9fc"/><stop offset="1" stop-color="#6097b2"/></linearGradient>
+</defs>
+<rect width="370" height="204" fill="url(#dots)"/>
+<circle cx="198" cy="106" r="129" stroke="#8bd6d6" fill="none" opacity=".14"/>
+<circle cx="198" cy="106" r="104" fill="#48beb5" opacity=".08"/>
+<ellipse cx="198" cy="166" rx="135" ry="10" fill="#0b293e" opacity=".6"/>
+<rect x="101" y="38" width="194" height="122" rx="10" fill="#0a2539" stroke="url(#edge)" stroke-width="2.3"/>
+<rect x="109" y="46" width="178" height="105" rx="5" fill="url(#glass)"/>
+<path d="M74 155h248q-3 10-17 10H91q-14 0-17-10" fill="url(#edge)"/>
+<path d="M172 155h52l-5 4h-42z" fill="#6693a2"/>
+<path d="M123 101h150M123 77h150M123 125h150M150 59v78M174 59v78M198 59v78M222 59v78M246 59v78" fill="none" stroke="#acdace" stroke-opacity=".14"/>
+<path d="M122 102h34l10-17 14 29 18-51 17 70 11-31h47" stroke="#75f4d5" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="273" cy="102" r="5" fill="#abf8df"/>
+<path d="M65 72h14m-7-7v14m241 39h12m-6-6v12m-21-99h10m-5-5v10" stroke="#91ead7" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+</section>
+<section class="grid" id="metrics" aria-label="Messwerte"></section>
+<div class="lower">
+<section class="card panel"><h2>Deine nächsten Schritte</h2><div id="steps"></div></section>
+<section class="card panel"><h2>Details zum Check</h2><div id="details"></div></section>
+</div>
+<footer>Momentaufnahme · Für eine neue Messung starte Luma-PC-Doctor.cmd erneut.<br>Der Kurzbericht enthält keine Programm- oder Autostartnamen.</footer>
+</div>
+</main>
+<script type="application/json" id="data">LUMA_DATA_HERE</script>
+<script>
+'use strict';
+const GiB = 1024 ** 3;
+const nf = new Intl.NumberFormat('de-DE',{maximumFractionDigits:1});
+const fmt = n => nf.format(n);
+function amount(n) {
+  if (n === 0) return '0 MB';
+  if (n < 1048576) return '< 1 MB';
+  return n >= GiB ? fmt(n/GiB)+' GB' : fmt(n/1048576)+' MB';
+}
+function analyse(r) {
+  const valid = n => Number.isFinite(n) && n >= 0;
+  const samples = (r.cpu || []).filter(n => valid(n) && n<=100);
+  const cpu = samples.length ? samples.reduce((a,b)=>a+b,0)/samples.length : null;
+  const ram = valid(r.available) && r.total>0 && r.available<=r.total ? 100*(1-r.available/r.total) : null;
+  const used = valid(r.free) && r.size>0 && r.free<=r.size ? 100*(1-r.free/r.size) : null;
+  const disks = r.disks || [];
+  const health = disks.includes(2) ? 'bad' : disks.includes(1) ? 'warn' :
+    disks.length && disks.every(n=>n===0) ? 'good' : 'na';
+  const levels = {
+    cpu: cpu===null ? 'na' : cpu>=85 ? 'warn' : 'good',
+    ram: ram===null ? 'na' : ram>=90 ? 'bad' : ram>=80 ? 'warn' : 'good',
+    used: used===null ? 'na' : r.free < 5*GiB ? 'bad' : r.free < 15*GiB || used>=90 ? 'warn' : 'good',
+    health
+  };
+  const labels = {bad:'Kritisch',warn:'Prüfen',good:'Unauffällig',na:'Unbekannt'};
+  const healthText = {good:'OK',na:'Offen',warn:'Warnung',bad:'Fehler'};
+  const drive = r.drive || 'System';
+  const temp = r.temp && valid(r.temp.bytes) && valid(r.temp.files) ? r.temp : null;
+  const startup = (r.startup || []).map(s=>String(s||'Ohne Namen'));
+  const apps = (r.ramApps || []).filter(p=>valid(p.WorkingSet64));
+  const unknown = 'Kein Messwert';
+  const metrics = [
+    ['cpu','Prozessor',cpu===null?'–':fmt(cpu),cpu===null?'':'%',cpu,cpu===null?unknown:
+      (samples.length===1?'1 Messung':'Ø aus '+samples.length+' Messungen')],
+    ['ram','Arbeitsspeicher',ram===null?'–':fmt(ram),ram===null?'':'%',ram,ram===null?unknown:
+      fmt((r.total-r.available)/GiB)+' von '+fmt(r.total/GiB)+' GB belegt'],
+    ['used','Speicherplatz '+drive,used===null?'–':amount(r.free).split(' ').slice(0,-1).join(' '),
+      used===null?'':amount(r.free).split(' ').pop()+' frei',used,used===null?unknown:
+      fmt(used)+' % von '+fmt(r.size/GiB)+' GB belegt'],
+    ['health','Laufwerke',healthText[health],'',null,disks.length ? (disks.length===1?'1 Laufwerk gemeldet':disks.length+' Laufwerke gemeldet'):'Kein Status verfügbar']
+  ].map(([key,title,value,unit,percent,note])=>({key,title,value,unit,percent,note,level:levels[key],label:labels[levels[key]]}));
+  const steps = [];
+  function add(level,title,body) { steps.push({level,title,body}); }
+  if (health==='bad' || health==='warn')
+    add(health,'Sichere wichtige Dateien zuerst','Windows meldet ein Problem mit mindestens einem Laufwerk. Sichere wichtige Dateien auf einem anderen Datenträger und lass das betroffene Laufwerk prüfen.');
+  if (levels.used==='warn' || levels.used==='bad')
+    add(levels.used,'Schaffe Platz auf '+drive,'Öffne Einstellungen → System → Speicher → Temporäre Dateien. Prüfe jede Auswahl vor dem Entfernen. Lass „Downloads“ abgewählt, wenn du die Dateien noch brauchst.');
+  if (levels.ram==='bad' || levels.ram==='warn')
+    add(levels.ram,'Gib Arbeitsspeicher frei','Speichere deine Arbeit. Schließe ungenutzte Browser-Tabs und Programme. Unter „Speicherverbrauch“ findest du die größten Einzelprozesse.');
+  if (levels.cpu==='warn')
+    add('warn','Prüfe die Prozessorauslastung','Drücke Strg + Umschalt + Esc. Klicke im Task-Manager unter „Prozesse“ auf „CPU“. Beobachte eine Minute lang, welches Programm oben bleibt. Kurze Spitzen sind normal.');
+  const important = steps.length;
+  const missing = metrics.filter(m=>m.level==='na').map(m=>m.title);
+  if (missing.length)
+    add('na','Diese Werte fehlen','Für '+missing.join(', ')+' fehlen eindeutige Angaben. Wiederhole den Check nach einem Neustart. Fehlende Werte allein sind kein Hinweis auf einen Defekt.');
+  if (temp && temp.bytes>=GiB && levels.used==='good')
+    add('warn','Sieh dir die temporären Dateien an','Der Check hat '+(temp.partial?'mindestens ':'')+amount(temp.bytes)+' ältere Dateien gefunden. Prüfe unter Einstellungen → System → Speicher die Vorschläge von Windows. Das Alter allein sagt nichts darüber aus, ob eine Datei noch gebraucht wird.');
+  if (startup.length>=8)
+    add('warn','Prüfe deine Autostart-Apps','Öffne Einstellungen → Apps → Autostart. Prüfe, welche bekannten Apps du erst später selbst öffnen möchtest. Lass Sicherheitssoftware, Treiber und unbekannte Einträge unverändert.');
+  if (r.hours>=168)
+    add('good','Plane einen Neustart ein','Dein System läuft seit mindestens einer Woche. Speichere offene Arbeiten und wähle Start → Ein/Aus → Neu starten.');
+  if (!important && !missing.length && !steps.length)
+    add('good','Du musst gerade nichts ändern','Bei dieser Messung ist kein Engpass aufgefallen. Falls dein PC später langsamer wird, starte den Check genau dann noch einmal.');
+  if (steps.length<2)
+    add('good','Vergleiche zwei Messungen','Starte den Check einmal kurz nach dem Hochfahren und einmal während deiner üblichen Arbeit. So siehst du, was sich bei der Nutzung verändert.');
+  const headline = important ? (health==='bad' || health==='warn' ? 'Ein Laufwerk braucht Aufmerksamkeit' :
+    levels.used!=='good' && levels.used!=='na' ? 'Der Speicherplatz wird knapp' :
+    levels.ram!=='good' && levels.ram!=='na' ? 'Der Arbeitsspeicher ist stark belegt' : 'Der Prozessor ist stark ausgelastet') :
+    missing.length ? 'Ein Teil der Messwerte fehlt' : 'Die Messwerte sind unauffällig';
+  const lead = important ? steps[0].body : missing.length ?
+    'Windows hat nicht alle Werte geliefert. Unter „Deine nächsten Schritte“ siehst du, welche Angaben fehlen.' :
+    'Bei der Messung war kein akuter Engpass zu sehen. Wenn dein PC langsam wird, wiederhole den Check genau in diesem Moment.';
+  return {metrics,headline,lead,steps,samples,disks,apps,startup,temp};
+}
+function summary(r,a) {
+  const lines = [r.demo?'BEISPIELDATEN':'Luma PC-Doctor',r.time,a.headline,''];
+  for(const m of a.metrics) lines.push(m.title+'   '+m.value+' '+m.unit+' · '+m.note+' · '+m.label);
+  lines.push('Autostart   '+a.startup.length+' Einträge'+(r.partial?' (unvollständig)':''),
+    'Ältere temporäre Dateien   '+(a.temp?(a.temp.partial?'mindestens ':'')+a.temp.files+' · '+amount(a.temp.bytes):'unbekannt'),'');
+  a.steps.forEach((s,i)=>lines.push((i+1)+'. '+s.title,s.body,''));
+  return lines.join('\r\n');
+}
+function render(r) {
+  const a=analyse(r), find=id=>document.getElementById(id);
+  const node=(parent,tag,cls,value)=>{
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(value!==undefined)el.textContent=value;
+    parent.append(el);
+    return el;
+  };
+  const paths={
+    cpu:'M5 5h14v14H5z M9 9h6v6H9z M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+    ram:'M2 6h20v11H2z M6 10v3m4-3v3m4-3v3m4-3v3M6 17v3m4-3v3m4-3v3m4-3v3',
+    used:'M3 13l3-9h12l3 9v6H3z M3 13h18m-4 3h1m-5 0h1',
+    health:'M12 3 4 6v6q0 5 8 9 8-4 8-9V6z M8.5 12l2.5 2.5 5-5'
+  };
+  find('demo').hidden=!r.demo;
+  find('stamp').textContent='PC-Check   /   '+r.time.replace(' ','  ·  ')+' Uhr';
+  find('headline').textContent=a.headline;
+  find('lead').textContent=a.lead;
+  for (const m of a.metrics) {
+    const card=node(find('metrics'),'article','card metric '+m.level);
+    const title=node(card,'h2','title');
+    title.style.margin='0';
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('class','icon');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    const path=document.createElementNS(svg.namespaceURI,'path');
+    path.setAttribute('d',paths[m.key]);svg.append(path);title.append(svg,m.title);
+    const mid=node(card,'div');
+    const v=node(mid,'div','value',m.value);
+    if(m.unit)node(v,'small','', ' '+m.unit);
+    if(m.key!=='health')node(node(mid,'div','bar'),'span').style.width=(m.percent || 0)+'%';
+    else mid.style.paddingTop='3px';
+    const note=node(mid,'p','note',m.note);
+    if(m.key==='health')note.style.marginTop='22px';
+    node(card,'div','tag',m.label);
+  }
+  a.steps.forEach((step,i)=>{
+    const section=node(find('steps'),'div','step '+step.level);
+    node(section,'div','number',i+1);
+    const box=node(section,'div');
+    node(box,'h3','',step.title);
+    node(box,'p','',step.body);
+  });
+  const detail=(label,value,info)=>{
+    const box=node(find('details'),'details');
+    const header=node(box,'summary','',label);
+    node(header,'span','right',value);
+    node(box,'p','',info);
+    return (key,val)=>{
+      const row=node(box,'div','row');
+      node(row,'span','',key);
+      if(val!==undefined)node(row,'span','',val);
+    };
+  };
+  const appRow=detail('Speicherverbrauch',a.apps.length?'Top '+a.apps.length:'Unbekannt',
+    'Größte Einzelprozesse nach belegtem Arbeitsspeicher. Ein Programm kann mehrere Prozesse haben. Gemeinsam genutzter Speicher kann mehrfach zählen.');
+  a.apps.forEach(p=>appRow(p.ProcessName,amount(p.WorkingSet64)));
+  const startRow=detail('Autostart',(r.partial?'Mind. ':'')+a.startup.length+' Einträge',
+    'Namen aus den Run-Schlüsseln und Autostartordnern. Manche Einträge können deaktiviert sein. Den aktuellen Status siehst du unter Einstellungen → Apps → Autostart.'+(r.partial?' Einige Quellen waren nicht zugänglich.':''));
+  a.startup.sort((x,y)=>x.localeCompare(y,'de')).forEach(s=>startRow(s));
+  const tempRow=detail('Temporäre Dateien',a.temp?(a.temp.partial?'Mind. ':'')+amount(a.temp.bytes):'Unbekannt',
+    'Gezählt werden nur Dateien direkt im persönlichen Temp-Ordner, die zuletzt vor mehr als sieben Tagen geändert wurden. Die Größe entspricht nicht automatisch dem Platz, den du freigeben kannst.'+(a.temp?.partial?' Die Zählung ist unvollständig.':''));
+  if(a.temp)tempRow('Ältere Dateien',a.temp.files);
+  const diskRow=detail('Laufwerkszustand',a.metrics[3].label,
+    'Windows meldet den allgemeinen Zustand der erkannten physischen Laufwerke. Das ist kein vollständiger Hardwaretest. Die Reihenfolge ist unabhängig von den Laufwerksbuchstaben.');
+  a.disks.forEach((n,i)=>diskRow('Laufwerk '+(i+1),['Unauffällig','Warnung','Fehler'][n]||'Unbekannt'));
+  const infoRow=detail('System und Messung','Details','Alle Angaben beziehen sich auf den Zeitpunkt des Checks. Die Größenangaben basieren auf 1.024er-Schritten wie bei Windows.');
+  infoRow('System',r.os||'Unbekannt');
+  infoRow('Prozessor',r.chip||'Unbekannt');
+  infoRow('Betriebszeit',Number.isFinite(r.hours)&&r.hours>=0?Math.floor(r.hours/24)+' T. '+r.hours%24+' Std.':'Unbekannt');
+  infoRow('CPU-Werte',a.samples.length?a.samples.map(v=>v+' %').join(' · '):'Unbekannt');
+  infoRow('Richtwerte','CPU ab 85 %, RAM ab 80 %, Laufwerk unter 15 GB oder 10 % frei');
+  find('save').onclick=()=>{
+    const blob=new Blob(['\ufeff',summary(r,a)],{type:'text/plain;charset=utf-8'});
+    const url=URL.createObjectURL(blob);
+    const link=node(document.body,'a');
+    link.href=url;
+    link.download=r.demo?'Luma-Beispiel.txt':'Luma-Kurzbericht.txt';
+    link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  };
+  find('report').hidden=false;find('save').hidden=false;find('error').hidden=true;
+}
+render(JSON.parse(document.getElementById('data').textContent));
+</script>
+</body>
+</html>
